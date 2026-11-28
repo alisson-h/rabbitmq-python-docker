@@ -1,0 +1,13 @@
+$ docker compose logs producer
+producer-1  | [CAIXA] Conectado em 'rabbitmq'. Mandando 10 pedidos para a fila 'pedidos_cantina'.
+producer-1  | [CAIXA] Enviado pedido #1: 2x suco de laranja às 27/11/2026 23:58:30
+producer-1  | [CAIXA] Enviado pedido #2: 1x bolo de fubá às 27/11/2026 23:58:31
+producer-1  | [CAIXA] Enviado pedido #3: 2x bolo de fubá às 27/11/2026 23:58:32
+producer-1  | [CAIXA] Enviado pedido #4: 3x coxinha às 27/11/2026 23:58:33
+producer-1  | [CAIXA] Enviado pedido #5: 2x suco de laranja às 27/11/2026 23:58:34
+producer-1  | [CAIXA] Enviado pedido #6: 2x café com leite às 27/11/2026 23:58:35
+producer-1  | [CAIXA] Enviado pedido #7: 3x suco de laranja às 27/11/2026 23:58:36
+producer-1  | [CAIXA] Enviado pedido #8: 2x suco de laranja às 27/11/2026 23:58:37
+producer-1  | [CAIXA] Enviado pedido #9: 1x coxinha às 27/11/2026 23:58:38
+producer-1  | [CAIXA] Enviado pedido #10: 3x bolo de fubá às 27/11/2026 23:58:39
+producer-1  | [CAIXA] Todos os pedidos foram enviados. Fechando o caixa.

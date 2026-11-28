@@ -1,0 +1,22 @@
+$ docker compose logs consumer
+consumer-1  | [COZINHA] Conectada em 'rabbitmq'. Aguardando pedidos na fila 'pedidos_cantina'...
+consumer-1  | [COZINHA] Recebido pedido #1: 2x suco de laranja (feito às 27/11/2026 23:58:30)
+consumer-1  | [COZINHA] Pedido #1 pronto!
+consumer-1  | [COZINHA] Recebido pedido #2: 1x bolo de fubá (feito às 27/11/2026 23:58:31)
+consumer-1  | [COZINHA] Pedido #2 pronto!
+consumer-1  | [COZINHA] Recebido pedido #3: 2x bolo de fubá (feito às 27/11/2026 23:58:32)
+consumer-1  | [COZINHA] Pedido #3 pronto!
+consumer-1  | [COZINHA] Recebido pedido #4: 3x coxinha (feito às 27/11/2026 23:58:33)
+consumer-1  | [COZINHA] Pedido #4 pronto!
+consumer-1  | [COZINHA] Recebido pedido #5: 2x suco de laranja (feito às 27/11/2026 23:58:34)
+consumer-1  | [COZINHA] Pedido #5 pronto!
+consumer-1  | [COZINHA] Recebido pedido #6: 2x café com leite (feito às 27/11/2026 23:58:35)
+consumer-1  | [COZINHA] Pedido #6 pronto!
+consumer-1  | [COZINHA] Recebido pedido #7: 3x suco de laranja (feito às 27/11/2026 23:58:36)
+consumer-1  | [COZINHA] Pedido #7 pronto!
+consumer-1  | [COZINHA] Recebido pedido #8: 2x suco de laranja (feito às 27/11/2026 23:58:37)
+consumer-1  | [COZINHA] Pedido #8 pronto!
+consumer-1  | [COZINHA] Recebido pedido #9: 1x coxinha (feito às 27/11/2026 23:58:38)
+consumer-1  | [COZINHA] Pedido #9 pronto!
+consumer-1  | [COZINHA] Recebido pedido #10: 3x bolo de fubá (feito às 27/11/2026 23:58:39)
+consumer-1  | [COZINHA] Pedido #10 pronto!

@@ -1,0 +1,33 @@
+ Container grupo10-rabbitmq-rabbitmq-1  Running
+[CAIXA] Conectado em 'rabbitmq'. Mandando 30 pedidos para a fila 'pedidos_cantina'.
+[CAIXA] Enviado pedido #1: 3x bolo de fubá às 27/11/2026 23:59:50
+[CAIXA] Enviado pedido #2: 1x suco de laranja às 27/11/2026 23:59:51
+[CAIXA] Enviado pedido #3: 3x misto quente às 27/11/2026 23:59:51
+[CAIXA] Enviado pedido #4: 3x misto quente às 27/11/2026 23:59:52
+[CAIXA] Enviado pedido #5: 1x pão de queijo às 27/11/2026 23:59:52
+[CAIXA] Enviado pedido #6: 3x suco de laranja às 27/11/2026 23:59:53
+[CAIXA] Enviado pedido #7: 1x café com leite às 27/11/2026 23:59:53
+[CAIXA] Enviado pedido #8: 1x pão de queijo às 27/11/2026 23:59:54
+[CAIXA] Enviado pedido #9: 1x misto quente às 27/11/2026 23:59:54
+[CAIXA] Enviado pedido #10: 1x coxinha às 27/11/2026 23:59:55
+[CAIXA] Enviado pedido #11: 2x café com leite às 27/11/2026 23:59:55
+[CAIXA] Enviado pedido #12: 3x misto quente às 27/11/2026 23:59:56
+[CAIXA] Enviado pedido #13: 1x pão de queijo às 27/11/2026 23:59:56
+[CAIXA] Enviado pedido #14: 1x coxinha às 27/11/2026 23:59:57
+[CAIXA] Enviado pedido #15: 3x misto quente às 27/11/2026 23:59:57
+[CAIXA] Enviado pedido #16: 2x suco de laranja às 27/11/2026 23:59:58
+[CAIXA] Enviado pedido #17: 2x café com leite às 27/11/2026 23:59:58
+[CAIXA] Enviado pedido #18: 3x pão de queijo às 27/11/2026 23:59:59
+[CAIXA] Enviado pedido #19: 3x pão de queijo às 27/11/2026 23:59:59
+[CAIXA] Enviado pedido #20: 2x coxinha às 28/11/2026 00:00:00
+[CAIXA] Enviado pedido #21: 3x suco de laranja às 28/11/2026 00:00:00
+[CAIXA] Enviado pedido #22: 2x misto quente às 28/11/2026 00:00:01
+[CAIXA] Enviado pedido #23: 2x café com leite às 28/11/2026 00:00:01
+[CAIXA] Enviado pedido #24: 1x pão de queijo às 28/11/2026 00:00:02
+[CAIXA] Enviado pedido #25: 2x misto quente às 28/11/2026 00:00:02
+[CAIXA] Enviado pedido #26: 1x coxinha às 28/11/2026 00:00:03
+[CAIXA] Enviado pedido #27: 3x café com leite às 28/11/2026 00:00:03
+[CAIXA] Enviado pedido #28: 3x café com leite às 28/11/2026 00:00:04
+[CAIXA] Enviado pedido #29: 3x suco de laranja às 28/11/2026 00:00:04
+[CAIXA] Enviado pedido #30: 1x bolo de fubá às 28/11/2026 00:00:05
+[CAIXA] Todos os pedidos foram enviados. Fechando o caixa.

@@ -1,0 +1,89 @@
+### 1) Parando a cozinha (consumidor)
+$ docker compose stop consumer
+ Container grupo10-rabbitmq-consumer-1  Stopping
+ Container grupo10-rabbitmq-consumer-1  Stopped
+
+### 2) Caixa envia 5 pedidos sem ninguém consumindo
+$ docker compose run --rm -e MESSAGE_COUNT=5 producer
+[CAIXA] Conectado em 'rabbitmq'. Mandando 5 pedidos para a fila 'pedidos_cantina'.
+[CAIXA] Enviado pedido #1: 3x bolo de fubá às 28/11/2026 00:01:54
+[CAIXA] Enviado pedido #2: 1x misto quente às 28/11/2026 00:01:55
+[CAIXA] Enviado pedido #3: 1x café com leite às 28/11/2026 00:01:56
+[CAIXA] Enviado pedido #4: 2x café com leite às 28/11/2026 00:01:57
+[CAIXA] Enviado pedido #5: 2x café com leite às 28/11/2026 00:01:58
+[CAIXA] Todos os pedidos foram enviados. Fechando o caixa.
+
+### 3) Pedidos parados na fila
+$ docker compose exec rabbitmq rabbitmqctl -q list_queues name durable messages consumers
+name	durable	messages	consumers
+pedidos_cantina	true	5	0
+
+### 4) Derrubando TUDO (containers e rede), sem -v
+$ docker compose down
+ Container grupo10-rabbitmq-consumer-1  Stopping
+ Container grupo10-rabbitmq-producer-1  Stopping
+ Container grupo10-rabbitmq-consumer-1  Stopped
+ Container grupo10-rabbitmq-producer-1  Stopped
+ Container grupo10-rabbitmq-producer-1  Removing
+ Container grupo10-rabbitmq-consumer-1  Removing
+ Container grupo10-rabbitmq-producer-1  Removed
+ Container grupo10-rabbitmq-consumer-1  Removed
+ Container grupo10-rabbitmq-rabbitmq-1  Stopping
+ Container grupo10-rabbitmq-rabbitmq-1  Stopped
+ Container grupo10-rabbitmq-rabbitmq-1  Removing
+ Container grupo10-rabbitmq-rabbitmq-1  Removed
+ Network grupo10-rabbitmq_default  Removing
+ Network grupo10-rabbitmq_default  Removed
+
+$ docker ps -a --filter name=grupo10
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES
+
+$ docker volume ls --filter name=rabbitmq_data
+DRIVER    VOLUME NAME
+local     grupo10-rabbitmq_rabbitmq_data
+
+### 5) Subindo só o broker num container NOVO
+$ docker compose up -d rabbitmq
+ Network grupo10-rabbitmq_default  Creating
+ Network grupo10-rabbitmq_default  Created
+ Container grupo10-rabbitmq-rabbitmq-1  Creating
+ Container grupo10-rabbitmq-rabbitmq-1  Created
+ Container grupo10-rabbitmq-rabbitmq-1  Starting
+ Container grupo10-rabbitmq-rabbitmq-1  Started
+ Container grupo10-rabbitmq-rabbitmq-1  Waiting
+ Container grupo10-rabbitmq-rabbitmq-1  Healthy
+
+$ docker compose ps
+NAME                          IMAGE                   COMMAND                  SERVICE    CREATED          STATUS                    PORTS
+grupo10-rabbitmq-rabbitmq-1   rabbitmq:3-management   "docker-entrypoint.s…"   rabbitmq   49 seconds ago   Up 48 seconds (healthy)   0.0.0.0:5672->5672/tcp, [::]:5672->5672/tcp, 0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp
+
+### 6) Os pedidos continuam na fila
+$ docker compose exec rabbitmq rabbitmqctl -q list_queues name durable messages consumers
+name	durable	messages	consumers
+pedidos_cantina	true	5	0
+
+### 7) Cozinha volta e prepara os pedidos antigos
+$ docker compose up -d consumer
+ Container grupo10-rabbitmq-rabbitmq-1  Running
+ Container grupo10-rabbitmq-consumer-1  Creating
+ Container grupo10-rabbitmq-consumer-1  Created
+ Container grupo10-rabbitmq-rabbitmq-1  Waiting
+ Container grupo10-rabbitmq-rabbitmq-1  Healthy
+ Container grupo10-rabbitmq-consumer-1  Starting
+ Container grupo10-rabbitmq-consumer-1  Started
+$ docker compose logs consumer
+consumer-1  | [COZINHA] Conectada em 'rabbitmq'. Aguardando pedidos na fila 'pedidos_cantina'...
+consumer-1  | [COZINHA] Recebido pedido #1: 3x bolo de fubá (feito às 28/11/2026 00:01:54)
+consumer-1  | [COZINHA] Pedido #1 pronto!
+consumer-1  | [COZINHA] Recebido pedido #2: 1x misto quente (feito às 28/11/2026 00:01:55)
+consumer-1  | [COZINHA] Pedido #2 pronto!
+consumer-1  | [COZINHA] Recebido pedido #3: 1x café com leite (feito às 28/11/2026 00:01:56)
+consumer-1  | [COZINHA] Pedido #3 pronto!
+consumer-1  | [COZINHA] Recebido pedido #4: 2x café com leite (feito às 28/11/2026 00:01:57)
+consumer-1  | [COZINHA] Pedido #4 pronto!
+consumer-1  | [COZINHA] Recebido pedido #5: 2x café com leite (feito às 28/11/2026 00:01:58)
+consumer-1  | [COZINHA] Pedido #5 pronto!
+
+$ docker compose exec rabbitmq rabbitmqctl -q list_queues name durable messages consumers
+name	durable	messages	consumers
+pedidos_cantina	true	0	1

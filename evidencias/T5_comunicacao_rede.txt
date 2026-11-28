@@ -1,0 +1,18 @@
+$ docker network ls --filter name=grupo10
+NETWORK ID     NAME                       DRIVER    SCOPE
+a64033ca78dc   grupo10-rabbitmq_default   bridge    local
+
+$ docker network inspect grupo10-rabbitmq_default --format "{{.Name}} driver={{.Driver}} subnet={{(index .IPAM.Config 0).Subnet}}"
+grupo10-rabbitmq_default driver=bridge subnet=172.18.0.0/16
+
+$ docker network inspect grupo10-rabbitmq_default --format "{{range .Containers}}{{.Name}} -> {{.IPv4Address}}{{println}}{{end}}"
+grupo10-rabbitmq-consumer-1 -> 172.18.0.4/16
+grupo10-rabbitmq-rabbitmq-1 -> 172.18.0.2/16
+
+$ docker compose exec consumer python -c "import socket; print(socket.gethostbyname(\"rabbitmq\"))"
+rabbitmq -> 172.18.0.2
+
+$ docker compose exec rabbitmq rabbitmqctl list_connections user peer_host state
+Listing connections ...
+user	peer_host	state
+grupo10	172.18.0.4	running
