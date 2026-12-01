@@ -1,37 +1,74 @@
+# Nome fixo do projeto (padroniza rede, volume e imagens)
+name: grupo10-rabbitmq
+
+# Bloco principal com os containers da aplicação
 services:
+  # Serviço do broker de mensageria RabbitMQ
   rabbitmq:
+    # Imagem oficial RabbitMQ 3 com plugin de painel web
     image: rabbitmq:3-management
+    # Fixa o nome do nó (preserva mnesia/rabbit@rabbitmq)
     hostname: rabbitmq
+    # Mapeamento de portas "hospedeiro:container"
     ports:
+      # Porta 5672: protocolo AMQP usado pelo Python (pika)
       - "5672:5672"
+      # Porta 15672: painel web em http://localhost:15672
       - "15672:15672"
+    # Variáveis injetadas na inicialização do broker
     environment:
+      # Usuário padrão lido do arquivo .env
       RABBITMQ_DEFAULT_USER: ${RABBITMQ_DEFAULT_USER}
+      # Senha padrão lida do arquivo .env
       RABBITMQ_DEFAULT_PASS: ${RABBITMQ_DEFAULT_PASS}
+    # Montagem de armazenamento persistente no broker
     volumes:
+      # Liga o volume rabbitmq_data aos dados do RabbitMQ
       - rabbitmq_data:/var/lib/rabbitmq
+    # Verificação periódica de saúde do broker
     healthcheck:
+      # Testa se as portas do broker já aceitam conexões
       test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      # Intervalo entre cada execução do teste de saúde
       interval: 10s
+      # Tempo limite de espera pela resposta do teste
       timeout: 10s
+      # Tentativas seguidas antes de marcar unhealthy
       retries: 12
+      # Carência inicial para subida do nó Erlang/RabbitMQ
       start_period: 30s
 
+  # Serviço produtor em Python (simula o caixa da cantina)
   producer:
+    # Constrói imagem local usando ./producer/Dockerfile
     build: ./producer
+    # Carrega host, credenciais, fila e lote do .env
     env_file: .env
+    # Define ordem de inicialização entre serviços
     depends_on:
+      # Depende do serviço rabbitmq
       rabbitmq:
+        # Só inicia após o healthcheck do broker passar
         condition: service_healthy
+    # Não reinicia sozinho (envia o lote e encerra com 0)
     restart: "no"
 
+  # Serviço consumidor em Python (cozinha da cantina)
   consumer:
+    # Constrói imagem local usando ./consumer/Dockerfile
     build: ./consumer
+    # Carrega as variáveis de conexão e fila do .env
     env_file: .env
+    # Define dependência antes de subir o consumidor
     depends_on:
+      # Depende do serviço rabbitmq
       rabbitmq:
+        # Aguarda o broker estar saudável para conectar
         condition: service_healthy
+    # Mantém ativo e reinicia em falhas até parada manual
     restart: unless-stopped
 
+# Declaração global dos volumes gerenciados pelo Compose
 volumes:
+  # Cria volume nomeado persistente no hospedeiro
   rabbitmq_data:
